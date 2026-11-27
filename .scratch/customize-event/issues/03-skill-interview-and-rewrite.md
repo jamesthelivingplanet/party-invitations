@@ -4,7 +4,7 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 **Spec:** `.scratch/customize-event/spec.md`
 
@@ -13,3 +13,7 @@
 - [ ] Every code location in the spec's map is covered by a step.
 - [ ] Rewrites `README.md` for the event.
 - [ ] Under the skill-file size a typical agent loads comfortably (aim for under 500 lines; detail can go in sibling reference files).
+
+## Answer
+
+Written as `.agents/skills/customize-event/SKILL.md` (interview, rewrite overview, re-run handling) plus `code-map.md` (every location in the spec's code map, per feature rule of ADR 0004). Not yet run end to end on a real clone; that is issue 05.

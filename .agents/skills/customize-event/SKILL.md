@@ -1,0 +1,103 @@
+---
+name: customize-event
+description: Turn this party-invitations template into invitations for the Host's own event (any event with a guest list): interview the Host, redesign the look and wording, change languages, event fields and features, verify with tests and phone screenshots, and deploy it online. Use when the Host says "customize this for my event", "make this mine", "change the theme", "add or remove a feature or language", or "deploy it". Also use to re-run on an already customized copy.
+---
+
+# Customize this app for the Host's event
+
+You are changing a copy of a working app (a car-themed birthday invitation app) into one for someone else's event, then putting it online. The Host is not a developer. Talk to them in plain language, never ask them to edit code, and never ask them to paste a password, token or key into the chat.
+
+Supporting files in this folder (read them when the step says so):
+- `code-map.md`: every file to change, step by step.
+- `deploy.md`: the three ways to put the app online.
+
+Binding decisions are in `docs/adr/0004-customize-event-skill.md`. Read it first, then `GLOSSARY.md`, `README.md` and `lib/event.ts`. This version of Next.js has breaking changes: before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/` (run `npm install` first if `node_modules` is missing).
+
+Rules for the whole run:
+- Use the app's own words (Host, Guest, Invitation, Personal link, Shared link, Reply, Party size, Companion, Partner, Children, Reply deadline). See `GLOSSARY.md`.
+- Do not put real names, guest lists, venues or account details in the repository. They live in the database (entered in `/admin`). Use generic placeholder text in code and tests.
+- Keep every automated check passing. Update or delete tests for anything you change; never skip a test to make it pass.
+- Do not use `--no-verify` or push to a remote the Host did not ask for.
+- Use plain commands. If you are unsure a command or flag exists, run it with `--help` and follow that.
+
+## Step 0: Is this a fresh copy or a re-run?
+
+Check the signs of an earlier run: `lib/i18n.ts` has no `startEngines` string, `app/racing-car.tsx` is gone or no longer draws a car, or `README.md` no longer says "Party invitations" with the car example text. Also run `git log --oneline` and look for a commit like "Customize for ...".
+
+- Fresh copy: do Steps 1 to 6 in order.
+- Already customized: ask the Host in one sentence what they want to change ("What would you like to change: the look, the wording, a language, a feature, the event fields, or put it online?"). Do only the matching steps. Do not re-run the whole interview. Then verify (Step 4) and, if they want it live, redeploy (Step 5; the deploy is already set up if a `.vercel/` folder, a `fly.toml` or similar exists, so ask before creating anything new).
+- Restoring a feature that was deleted: recover its files from the template's git history. Find the commit before the deletion (`git log --oneline -- <path>`), copy the old files back with `git show <commit>:<path>`, and re-apply them with the matching section of `code-map.md` in reverse. Ask the Host before bringing a feature back.
+
+## Step 1: Interview the Host
+
+Ask one topic at a time, in plain language, and wait for the answer before the next one. Give a suggested default with each question and say "or tell me something different". Keep each question to a couple of sentences. Write the answers down (in your own notes, not in the repository) as you go.
+
+1. Event type. "What kind of event is this? For example a birthday, a wedding, a baby shower, a school reunion, a dinner. Default: a birthday party." Also ask for the event's short title as guests will see it.
+2. Theme and look. "How should it look and feel? Tell me a theme, colours or mood, for example 'garden party, soft greens and gold' or 'space adventure, dark blue and orange'. Default: pick something that suits the event and show it at the end." Ask whether they have images or a logo to use (optional; drawn art is the default).
+3. Tone and wording. "How should the invitation sound: playful, warm, formal? Default: warm and friendly." Ask for any phrase they want guests to see (a motto, a greeting).
+4. Languages. "Which languages do your guests read? The app comes with English and Spanish. Default: keep English, and keep Spanish only if you have Spanish-speaking guests. I can also translate to another language, for example French. At least one is needed." If they pick a language they know well, tell them a native speaker should read the translation.
+5. Details to show about the event. The birthday version asks for the child's name, first name, age, clothing size, theme and a car-door emblem. Ask: "Besides the name, date, time and place, which extra details should guests see? Default for a birthday: the guest of honour's name, age and a theme line. Default for a wedding: the couple's names. Default for other events: none." For each extra detail, note its label, whether it is text or a number, and whether it is optional. Offer to leave the extras out completely.
+6. Features to keep. Explain each in one line and give the default:
+   - Reply deadline (guests see "RSVP by" and replies close). Default: keep.
+   - Add to calendar (a Google link and a calendar file). Default: keep.
+   - Companions (a guest names the people coming with them). Default: keep.
+   - Children (asks households how many children are coming). Default: keep for family events, drop for adult events.
+   - Partner (links two guests as a couple so one can answer for both). Default: keep.
+   - Shared link (one public link anyone can open, matched to your guest list by an AI model, plus a Requests screen for people not on the list). Default: off, because it needs a TypeSafe account and an AI key. Say that if it is off, guests only reply through their own personal link.
+   - A second language switch on the page. This follows from the Languages answer.
+
+Finish by reading the whole plan back in plain words and ask "Shall I go ahead?". Do not start editing before the Host says yes.
+
+Note for later: the event's name, date, time, place and reply deadline are not code. The Host enters them in `/admin` (the Event settings tab) after the app is online. Do not ask for them now, and do not hard-code them. Mention this again at the end (Step 6).
+
+## Step 2: Rewrite the app
+
+Work through `code-map.md`, in the order it gives. It covers every location: look, copy, languages, event fields, features, docs.
+
+Feature rules (from ADR 0004):
+- Delete when switched off: Reply deadline, Add to calendar, Companions, and any language. Delete the code, its tests, and its strings in `lib/i18n.ts`.
+- Hide when switched off (do not delete): Children, Partner and Shared link (with Jev and Requests). They run through the headcount logic in `lib/replies.ts`. Remove their admin controls and guest-facing entry points, keep the store code and its unit tests. With Shared link off, the home page (`app/page.tsx`) becomes a short "use your personal link" notice, and no TypeSafe key is needed.
+
+After each group of edits, run `npm run typecheck`. The compiler is your checklist: an error after a deletion shows you the next file to fix.
+
+## Step 3: Look at it once yourself
+
+Run the app (`npm run dev`, with `ADMIN_PASSWORD=test` set and the Turso variables unset, which uses a throwaway `local.db`). Open the home or Invitation page and `/admin` yourself in a browser if you can. Fix anything obviously broken, such as unreadable contrast, text running off a phone screen, or leftover car or birthday wording (`grep -rniE "car|race|racing|birthday|child|engine" app lib` and review each hit). Stop the dev server by its process ID (not `pkill -f`).
+
+## Step 4: Verify
+
+All four must pass, in this order:
+
+```
+npm run typecheck
+npm run lint
+npm test
+npm run test:e2e -- --trace off
+```
+
+The end-to-end tests need a Chromium browser. If Playwright says its browser is not installed, either run `npx playwright install chromium`, or point at one already on the machine: `CHROMIUM_PATH=/path/to/chromium npm run test:e2e -- --trace off` (`playwright.config.ts` reads `CHROMIUM_PATH`). On Linux find it with `which chromium chromium-browser google-chrome`. If there is none and no way to get one, tell the Host the browser tests could not run and say so again at the end; do not claim success.
+
+If a check fails, fix the cause. If a test fails because it checks something you intentionally removed, update or delete that test. Do not weaken tests for features that are still on.
+
+Then take phone-width screenshots for the Host:
+1. Start the app: `ADMIN_PASSWORD=test npm run dev` (port 3000, or the port it prints).
+2. Find a Personal link: open `/admin/guests` once while logged in (this seeds the sample guests from `guests.json`), then read a code with a throwaway script in your scratch folder using `@libsql/client`: `SELECT personal_link_code FROM guests LIMIT 1` on `local.db`. The Invitation page is `/i/<code>`. If Shared link is on, also shoot `/`.
+3. With Playwright (`import { chromium } from "@playwright/test"`, `executablePath: process.env.CHROMIUM_PATH` if set, viewport 390 by 844), take full-page screenshots of the Invitation page and of `/admin` (log in first through `/admin`, field `password`, the value you set).
+4. Show the images to the Host. If your tool cannot display images, save them and tell the Host the folder path, or serve them from the dev server's `public/` folder temporarily (remove afterwards). Ask: "Do you like how this looks? Anything to change?" Loop on their feedback (edit, re-verify, re-shoot) until they approve.
+5. Clean up: delete `local.db*`, `e2e.db*`, `test-results/`, `playwright-report/`, your screenshots and scripts.
+
+## Step 5: Deploy
+
+Only after the Host has approved the look. Ask whether they want it online now. Then follow `deploy.md`. It ends at a free URL that you have opened and checked.
+
+## Step 6: Hand over
+
+Tell the Host, in a short list:
+- The live link, and the admin link (`<link>/admin`).
+- The admin password, shown once (see `deploy.md`), and to save it in a password manager.
+- Next, in `/admin`: Event settings (name, date, time, place, reply deadline, time zone), then Guests (add the guest list), then Invitations (copy or share each Personal link).
+- If Shared link is off, guests can only reply through their own link.
+- To change anything later, open this folder in an agent and ask again; the agent will see this is already customized.
+- Offer a custom domain (the last section of `deploy.md`).
+
+Commit the finished customization to git with a clear message (for example "Customize for <event>"). Do not push unless the Host asked you to.

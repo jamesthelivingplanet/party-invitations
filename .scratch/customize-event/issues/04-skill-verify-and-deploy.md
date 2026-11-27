@@ -4,10 +4,14 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 **Spec:** `.scratch/customize-event/spec.md`
 
 - [ ] The Host never pastes a token or key into the chat in any path.
 - [ ] Each deploy path ends with the agent opening the live URL and confirming the Invitation page and `/admin` load.
 - [ ] The single-disk path keeps the SQLite file on the persistent disk (not the app's ephemeral filesystem).
+
+## Answer
+
+Verify is Step 4 of `SKILL.md`; deploy is `deploy.md` (Vercel + Turso recommended, Fly.io with a volume for the single-disk path with `TURSO_DATABASE_URL=file:/data/app.db` and no code change, self-host marked untested, optional own domain). CLI commands were written from knowledge, not run; the skill tells the agent to use `--help` where unsure. Not yet tested on real accounts (issue 05).
