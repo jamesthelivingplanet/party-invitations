@@ -4,11 +4,13 @@
 
 **Blocked by:** None
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 **Spec:** `.scratch/customize-event/spec.md`
 
-- [ ] `LICENSE` is MIT with the existing copyright holder.
-- [ ] `AGENTS.md` pointer survives a `next dev` run (it sits outside the generated block).
-- [ ] The symlink resolves in a fresh clone.
+- [x] `LICENSE` is MIT with the existing copyright holder.
+- [x] `AGENTS.md` pointer survives a `next dev` run (it sits outside the generated block).
+- [x] The symlink resolves in a fresh clone.
 - [ ] GitHub repo marked as a template (owner).
+
+Done locally: MIT licence, `AGENTS.md` pointer (next dev only rewrites between its markers), symlink, README section. Left for the owner: pushing, and marking the GitHub repo as a template.

@@ -1,3 +1,7 @@
+# Customizing for your own event
+
+To turn this app into invitations for your own event (theme, wording, languages, features, deploy), follow `.agents/skills/customize-event/SKILL.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
