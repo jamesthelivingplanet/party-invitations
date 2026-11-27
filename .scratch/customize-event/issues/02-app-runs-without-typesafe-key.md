@@ -4,10 +4,12 @@
 
 **Blocked by:** None
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 **Spec:** `.scratch/customize-event/spec.md`
 
-- [ ] With `TYPESAFE_API_KEY` unset, `npm run build` and `npm start` succeed and a Personal link Reply is recorded.
-- [ ] A Shared-link Reply with no key behaves as "Jev unavailable" (existing behaviour), not a crash.
-- [ ] Typecheck, lint and the full test suite pass.
+- [x] With `TYPESAFE_API_KEY` unset, `npm run build` and `npm start` succeed and a Personal link Reply is recorded.
+- [x] A Shared-link Reply with no key behaves as "Jev unavailable" (existing behaviour), not a crash.
+- [x] Typecheck, lint and the full test suite pass.
+
+The constructor threw at import without a key, crashing every page that loads the reply store. `lib/match.ts` now creates the client on first use, so a missing key goes down the existing "Jev unavailable" path. Checked: build and start with no key, home page 200, a Shared-link Reply returns `no_match`; 164 unit tests pass.

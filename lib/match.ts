@@ -4,7 +4,8 @@ import type { Guest } from "./guests";
 /** What Jev said: the option it picked ("none" for nobody) and its probability for each option. */
 export type JevAnswer = { picked: string; probabilities: Record<string, number> };
 
-const client = new TypeSafeClient();
+// Created on first use: the constructor throws without TYPESAFE_API_KEY, and a copy with no Shared link has no key.
+let client: TypeSafeClient | undefined;
 
 /** Ask Jev which person on the guest list an RSVP most likely refers to. */
 export async function askJev(
@@ -15,6 +16,7 @@ export async function askJev(
   for (const g of guests) options[g.id] = `${g.name} (${g.notes})`;
   options.none = "Nobody on the list; this person was not invited";
 
+  client ??= new TypeSafeClient();
   const response = await client.systemOne({
     state: {
       rsvp_name: input.name,
