@@ -56,14 +56,18 @@ Note for later: the event's name, date, time, place and reply deadline are not c
 Work through `code-map.md`, in the order it gives. It covers every location: look, copy, languages, event fields, features, docs.
 
 Feature rules (from ADR 0004):
-- Delete when switched off: Reply deadline, Add to calendar, Companions, and any language. Delete the code, its tests, and its strings in `lib/i18n.ts`.
-- Hide when switched off (do not delete): Children, Partner and Shared link (with Jev and Requests). They run through the headcount logic in `lib/replies.ts`. Remove their admin controls and guest-facing entry points, keep the store code and its unit tests. With Shared link off, the home page (`app/page.tsx`) becomes a short "use your personal link" notice, and no TypeSafe key is needed.
+- Delete when switched off: Reply deadline, Add to calendar, Companions, and any language. Delete the feature's UI, input parsing, e2e tests and strings. Exception: Companions. The Companion code in `lib/replies.ts` and its unit tests may stay (only what users can reach goes); see the Companions block in `code-map.md`, which also says how to keep Party size working.
+- Hide when switched off (do not delete): Children, Partner and Shared link (with Jev and Requests). They run through the headcount logic in `lib/replies.ts`. Remove their admin controls, dashboard mentions and guest-facing entry points, keep the store code and its unit tests. With Shared link off, the home page (`app/page.tsx`) becomes a short "use your personal link" notice, and no TypeSafe key is needed.
+- Strings in `lib/i18n.ts` that only a hidden or deleted feature used may stay as dead strings; delete them only if `typecheck` and lint are happy either way.
+- Event settings: the Host's required fields are enforced in `saveEventSettings` (the store stays nullable), and `e2e/reply-deadline.spec.ts` (it saves settings) must fill them. Do not name a field after a glossary term (not "partner").
+- Theming: put the palette in CSS variables and theme only the guest-facing pages; admin stays neutral. See `code-map.md` section A.
+- Tools: Python may be missing; use `node` for scripted edits. Art for icons and the share image must be static SVG with no text (fonts are not available there). With `next/font/google` give each font one weight and one style (arrays failed under Turbopack here), or check `node_modules/next/dist/docs/`.
 
 After each group of edits, run `npm run typecheck`. The compiler is your checklist: an error after a deletion shows you the next file to fix.
 
 ## Step 3: Look at it once yourself
 
-Run the app (`npm run dev`, with `ADMIN_PASSWORD=test` set and the Turso variables unset, which uses a throwaway `local.db`). Open the home or Invitation page and `/admin` yourself in a browser if you can. Fix anything obviously broken, such as unreadable contrast, text running off a phone screen, or leftover car or birthday wording (`grep -rniE "car|race|racing|birthday|child|engine" app lib` and review each hit). Stop the dev server by its process ID (not `pkill -f`).
+Run the app (`npm run dev`, with `ADMIN_PASSWORD=test` set and the Turso variables unset, which uses a throwaway `local.db`). Open the home or Invitation page and `/admin` yourself in a browser if you can. Fix anything obviously broken, such as unreadable contrast, text running off a phone screen, or leftover car or birthday wording (`grep -rniE '\bcar\b|racing|birthday|engine|checker' app lib` and review each hit; the old pattern `car` also matched "card"). Stop the dev server by its process ID (not `pkill -f`).
 
 ## Step 4: Verify
 
@@ -85,7 +89,7 @@ Then take phone-width screenshots for the Host:
 2. Find a Personal link: open `/admin/guests` once while logged in (this seeds the sample guests from `guests.json`), then read a code with a throwaway script in your scratch folder using `@libsql/client`: `SELECT personal_link_code FROM guests LIMIT 1` on `local.db`. The Invitation page is `/i/<code>`. If Shared link is on, also shoot `/`.
 3. With Playwright (`import { chromium } from "@playwright/test"`, `executablePath: process.env.CHROMIUM_PATH` if set, viewport 390 by 844), take full-page screenshots of the Invitation page and of `/admin` (log in first through `/admin`, field `password`, the value you set).
 4. Show the images to the Host. If your tool cannot display images, save them and tell the Host the folder path, or serve them from the dev server's `public/` folder temporarily (remove afterwards). Ask: "Do you like how this looks? Anything to change?" Loop on their feedback (edit, re-verify, re-shoot) until they approve.
-5. Clean up: delete `local.db*`, `e2e.db*`, `test-results/`, `playwright-report/`, your screenshots and scripts.
+5. Clean up: delete `local.db*`, `e2e.db*`, `test-results/`, `playwright-report/`, your scripts and, unless the Host asks to keep them, your screenshots.
 
 ## Step 5: Deploy
 
