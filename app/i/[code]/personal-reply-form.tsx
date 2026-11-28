@@ -137,7 +137,7 @@ export default function PersonalReplyForm({
               type="button"
               onClick={() => setAttending(o.v)}
               className={`rounded-lg border-2 px-3 py-2 font-bold transition ${
-                attending === o.v ? "border-hot bg-hot text-paper" : "border-line hover:border-hot-soft"
+                attending === o.v ? "border-highlight bg-highlight text-paper" : "border-line hover:border-highlight"
               }`}
             >
               {o.label}

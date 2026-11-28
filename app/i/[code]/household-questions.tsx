@@ -6,7 +6,7 @@ import { clampPartySize, MAX_PARTY_SIZE } from "@/lib/party";
 import type { Child } from "@/lib/replies";
 
 const input =
-  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-highlight";
 
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
@@ -37,7 +37,7 @@ export function YesNo({
             aria-pressed={value === o.v}
             onClick={() => onChange(o.v)}
             className={`rounded-lg border-2 px-3 py-2 font-bold transition ${
-              value === o.v ? "border-hot bg-hot text-paper" : "border-line hover:border-hot-soft"
+              value === o.v ? "border-highlight bg-highlight text-paper" : "border-line hover:border-highlight"
             }`}
           >
             {o.label}

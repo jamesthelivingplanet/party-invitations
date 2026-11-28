@@ -48,7 +48,7 @@ export default async function Home(props: PageProps<"/">) {
         <p className="mt-4 text-sm font-bold uppercase tracking-[0.3em] text-accent">
           {t.startEngines}
         </p>
-        <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-hot-light">
+        <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-highlight">
           {t.title(event.childFirstName)}
         </h1>
         <p className="mt-3 text-page-muted">{t.invited(event.childName, event.theme, event.childAge)}</p>

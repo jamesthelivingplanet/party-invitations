@@ -87,7 +87,7 @@ export function ReplySummary({
         <button
           type="button"
           onClick={onChange}
-          className="mt-4 w-full rounded-lg border-2 border-hot px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-hot hover:bg-wash-hot"
+          className="mt-4 w-full rounded-lg border-2 border-highlight px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-highlight hover:bg-wash"
         >
           {t.changeReply}
         </button>

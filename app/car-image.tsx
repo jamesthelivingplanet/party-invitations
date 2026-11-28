@@ -42,4 +42,5 @@ export function carDataUri(): string {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
+// Must match --color-page in globals.css (icon/OG images are rendered in JS and cannot read CSS vars).
 export const CAR_BACKGROUND = "#18181b";

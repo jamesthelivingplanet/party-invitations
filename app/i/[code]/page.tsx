@@ -48,7 +48,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   if (!guest) {
     return shell(
       <>
-        <h1 className="mt-8 text-3xl font-black uppercase italic text-hot-light">{t.linkUnknownTitle}</h1>
+        <h1 className="mt-8 text-3xl font-black uppercase italic text-highlight">{t.linkUnknownTitle}</h1>
         <p className="mt-3 text-page-muted">{t.linkUnknown}</p>
       </>,
     );
@@ -57,7 +57,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   if (guest.archived) {
     return shell(
       <>
-        <h1 className="mt-8 text-3xl font-black uppercase italic text-hot-light">{t.linkGoneTitle}</h1>
+        <h1 className="mt-8 text-3xl font-black uppercase italic text-highlight">{t.linkGoneTitle}</h1>
         <p className="mt-3 text-page-muted">{t.linkGone}</p>
       </>,
     );
@@ -87,7 +87,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   return shell(
     <>
       <p className="mt-4 text-sm font-bold uppercase tracking-[0.3em] text-accent">{t.startEngines}</p>
-      <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-hot-light">{t.hello(guest.name)}</h1>
+      <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-highlight">{t.hello(guest.name)}</h1>
       <p className="mt-3 text-page-muted">{t.invited(event.childName, event.theme, event.childAge)}</p>
 
       <dl className="mt-8 grid gap-3 rounded-2xl border-2 border-dashed border-accent p-5 text-left">

@@ -9,7 +9,7 @@ export { readParty } from "@/lib/companions-input";
 
 
 const input =
-  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-highlight";
 
 /** Party size, plus one name-and-label row for each Companion (Party size minus one). Shown only when coming. */
 export function CompanionFields({

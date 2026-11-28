@@ -19,7 +19,7 @@ function RevealedLocation({ locale, location }: { locale: Locale; location: Loca
   }
   const button = "rounded-full border-2 border-ink px-4 py-2 text-sm font-bold hover:bg-ink hover:text-paper";
   return (
-    <div className="mt-5 border-t border-line-soft pt-4">
+    <div className="mt-5 border-t border-line pt-4">
       {location.place && (
         <p className="font-bold">
           {t.where}:{" "}
@@ -123,7 +123,7 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
   }
 
   const input =
-    "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
+    "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-highlight";
 
   return (
     <form onSubmit={onSubmit} className="space-y-4 rounded-2xl bg-paper p-6 text-ink shadow-xl">
@@ -154,8 +154,8 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
               onClick={() => setAttending(o.v)}
               className={`rounded-lg border-2 px-3 py-2 font-bold transition ${
                 attending === o.v
-                  ? "border-hot bg-hot text-paper"
-                  : "border-line hover:border-hot-soft"
+                  ? "border-highlight bg-highlight text-paper"
+                  : "border-line hover:border-highlight"
               }`}
             >
               {o.label}
@@ -193,7 +193,7 @@ function ReviewContact({ locale, token }: { locale: Locale; token: string }) {
     setState(res.ok ? "done" : "error");
   }
 
-  if (state === "done") return <p className="mt-6 text-sm font-semibold text-ink-soft">{t.reviewContactThanks}</p>;
+  if (state === "done") return <p className="mt-6 text-sm font-semibold text-ink">{t.reviewContactThanks}</p>;
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-2 text-left">
       <label className="block text-sm font-bold">
@@ -212,7 +212,7 @@ function ReviewContact({ locale, token }: { locale: Locale; token: string }) {
 }
 
 const fieldClass =
-  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-highlight";
 
 /** Shown when the Shared link finds no Match: a friendly form whose answer is saved as a Request. */
 function RequestForm({
