@@ -43,7 +43,8 @@ Ask one topic at a time, in plain language, and wait for the answer before the n
    - Companions (a guest names the people coming with them). Default: keep.
    - Children (asks households how many children are coming). Default: keep for family events, drop for adult events.
    - Partner (links two guests as a couple so one can answer for both). Default: keep.
-   - Shared link (one public link anyone can open, matched to your guest list by an AI model, plus a Requests screen for people not on the list). Default: off, because it needs a TypeSafe account and an AI key. Say that if it is off, guests only reply through their own personal link.
+   - Shared link (one public link anyone can open, for example in a group chat; a reply is matched to the guest list when the person types their name exactly as on the list, ignoring capitals, accents and extra spaces, and anyone else lands on a Requests screen for the Host to place by hand). Default: keep. If it is off, guests only reply through their own personal link.
+   - Smarter matching for the Shared link (only if it is on): an AI model (TypeSafe Jev) also recognises nicknames, typos and replies like "Mikey's mom", so fewer replies need placing by hand. It needs a free TypeSafe account and key. Default: no.
    - A second language switch on the page. This follows from the Languages answer.
 
 Finish by reading the whole plan back in plain words and ask "Shall I go ahead?". Do not start editing before the Host says yes.
@@ -96,7 +97,7 @@ Tell the Host, in a short list:
 - The live link, and the admin link (`<link>/admin`).
 - The admin password, shown once (see `deploy.md`), and to save it in a password manager.
 - Next, in `/admin`: Event settings (name, date, time, place, reply deadline, time zone), then Guests (add the guest list), then Invitations (copy or share each Personal link).
-- If Shared link is off, guests can only reply through their own link.
+- If Shared link is off, guests can only reply through their own link. If it is on without smarter matching, check the Requests tab: anyone who did not type their name exactly as on the guest list waits there to be placed.
 - To change anything later, open this folder in an agent and ask again; the agent will see this is already customized.
 - Offer a custom domain (the last section of `deploy.md`).
 

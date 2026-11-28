@@ -96,6 +96,9 @@ Goal: no one can mark a Guest as having children or answer about them; the store
 - With no Partner links the guest-facing partner question ("Are you coming with ...?") never shows.
 - Tests that create partners through the UI (`e2e/household.spec.ts`) cannot run: delete those cases, keep unit tests of the store.
 
+### Smarter matching (Jev) off: nothing to change
+With no `TYPESAFE_API_KEY`, `lib/stores.ts` gives the reply store no Jev, so the Shared link matches exact names only and everyone else becomes a Request. Do not set the key, and drop it from `.env.example` and `README.md`. Keep `lib/match.ts` (reword its prompt, B7) so the Host can add a key later.
+
 ### Shared link (with Jev and Requests): hide
 Goal: guests reply only through their Personal link; no AI key is needed; the store and its unit tests stay.
 - `app/page.tsx`: replace the body with a short notice in the theme: "This invitation is personal. Please use the link you were sent (or ask the Host for it)." Keep the hero, the language switch (if any) and the page frame. Remove the `RsvpForm` import. `app/rsvp-form.tsx` becomes unused: delete it only when nothing imports it (`app/companion-fields.tsx` exports are used by other forms).

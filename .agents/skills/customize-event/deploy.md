@@ -9,8 +9,8 @@ Do this only after the Host approved the look (SKILL.md, Step 4). Offer the thre
 - A browser login needs the Host at a screen. If the machine has no browser, the CLI prints a URL or code; give it to the Host to open on their own phone or laptop. Then run the whoami command to confirm the login worked.
 - State costs before creating anything. Free tiers change: tell the Host what is written below, and that current limits are on each provider's pricing page (give the link). Never add a payment card, upgrade a plan, or buy anything on the Host's behalf. If a step asks for a card, stop and ask.
 - Generate the admin password yourself: `openssl rand -base64 24`, kept in a shell variable. Show it to the Host once, in the chat, with: "Save this in a password manager now. I will not show it again." The Host types it into `/admin` to log in. Set it as `ADMIN_PASSWORD` through the CLI. (If `openssl` is missing, use `node -e "console.log(require('crypto').randomBytes(18).toString('base64'))"`.)
-- TypeSafe is needed only if Shared link is on. In that case ask the Host to create an account and an API key at https://typesafe.ai (docs: https://docs.typesafe.ai/) and then set `TYPESAFE_API_KEY` by having the Host run the CLI's env command in their own terminal, where the value is typed into a hidden prompt (for example `vercel env add TYPESAFE_API_KEY production`) and never appears in the chat. If Shared link is off, skip it: no TypeSafe account, no key.
-- Environment variable names the app reads: `ADMIN_PASSWORD` (always), `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (the database; see `lib/db.ts`, which falls back to a throwaway `file:local.db` when they are unset), `TYPESAFE_API_KEY` (Shared link only).
+- TypeSafe is needed only if the Host chose smarter matching for the Shared link. Without a key the Shared link still works, matching exact names only (see `lib/stores.ts`). If they chose it, ask the Host to create an account and an API key at https://typesafe.ai (docs: https://docs.typesafe.ai/) and then set `TYPESAFE_API_KEY` by having the Host run the CLI's env command in their own terminal, where the value is typed into a hidden prompt (for example `vercel env add TYPESAFE_API_KEY production`) and never appears in the chat. Otherwise skip it: no TypeSafe account, no key.
+- Environment variable names the app reads: `ADMIN_PASSWORD` (always), `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (the database; see `lib/db.ts`, which falls back to a throwaway `file:local.db` when they are unset), `TYPESAFE_API_KEY` (optional: smarter matching on the Shared link).
 - Set no secret in `vercel.json`, `fly.toml` or any committed file.
 - End every option the same way, see "Final check".
 
@@ -58,7 +58,7 @@ Steps:
    [env]
      TURSO_DATABASE_URL = "file:/data/app.db"
    ```
-6. Set the admin password as a secret from your shell variable, so the value never enters the chat: `fly secrets set ADMIN_PASSWORD="$ADMIN_PASSWORD"`. Check names with `fly secrets list`. If Shared link is on, the Host runs `fly secrets set TYPESAFE_API_KEY=...` in their own terminal. If `fly secrets set --help` shows another form, use it.
+6. Set the admin password as a secret from your shell variable, so the value never enters the chat: `fly secrets set ADMIN_PASSWORD="$ADMIN_PASSWORD"`. Check names with `fly secrets list`. If the Host chose smarter matching, the Host runs `fly secrets set TYPESAFE_API_KEY=...` in their own terminal. If `fly secrets set --help` shows another form, use it.
 7. Deploy: `fly deploy`. If the build fails because it cannot reach the database, tell the Host and read the error; this was not verified for the template, so read the error and tell the Host.
 8. The URL is `https://<app>.fly.dev` (`fly status` or `fly open`). Then the Final check. Also check that data survives: add a test guest in `/admin/guests`, run `fly deploy` again, and confirm the guest is still there; then delete the test guest.
 
@@ -66,7 +66,7 @@ Steps:
 
 Mark this as untested to the Host. It means running the app on a computer or server the Host looks after (a home server or a rented one). The Host must keep it on, reachable from the internet (or their tailnet/network), and updated, and put HTTPS in front of it.
 
-1. On the machine: `npm install`, `npm run build`, then run `npm start` with the environment set: `ADMIN_PASSWORD` (and `TYPESAFE_API_KEY` if Shared link is on), and `TURSO_DATABASE_URL=file:/path/outside/the/repo/event.db` (a folder that is backed up). `PORT` sets the port (Next.js reads it).
+1. On the machine: `npm install`, `npm run build`, then run `npm start` with the environment set: `ADMIN_PASSWORD` (and `TYPESAFE_API_KEY` if the Host chose smarter matching), and `TURSO_DATABASE_URL=file:/path/outside/the/repo/event.db` (a folder that is backed up). `PORT` sets the port (Next.js reads it).
 2. Keep it running with the system's service manager (for example a systemd unit or a Docker restart policy). Put a reverse proxy with HTTPS (Caddy is simple) in front.
 3. Cost: whatever the machine and its internet cost. Nothing else.
 4. Then the Final check against the public address.

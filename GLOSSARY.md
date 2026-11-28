@@ -37,7 +37,7 @@ A response to an Invitation saying whether the replier is coming and for how man
 _Avoid_: Submission, response
 
 **Match**:
-Deciding which Guest on the Guest list a Reply sent through the Shared link comes from.
+Deciding which Guest on the Guest list a Reply sent through the Shared link comes from. A name typed exactly as one Guest's name (ignoring case, accents and extra spaces) is a sure Match without asking Jev; otherwise Jev decides, and with no Jev configured the Reply becomes a Request.
 _Avoid_: Lookup, linking
 
 **Party size**:

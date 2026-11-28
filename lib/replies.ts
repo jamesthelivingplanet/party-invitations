@@ -229,6 +229,17 @@ type Decision =
   | { status: "matched" | "review"; guestId: string; confidence: number }
   | { status: "unmatched"; guess: { guestId: string; confidence: number } | null };
 
+/** Ignores case, accents and extra spaces, so "  jose  perez" is "José Pérez". */
+const normalizeName = (s: string) =>
+  s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim().replace(/\s+/g, " ");
+
+/** The one Guest whose name is exactly the typed name (see normalizeName); none if no Guest or several share it. */
+function exactMatch(name: string, guests: Guest[]): string | null {
+  const typed = normalizeName(name);
+  const hits = guests.filter((g) => normalizeName(g.name) === typed);
+  return hits.length === 1 ? hits[0].id : null;
+}
+
 function decide(answer: JevAnswer): Decision {
   const { picked, probabilities: probs } = answer;
   const confidence = probs[picked] ?? 0;
@@ -276,7 +287,7 @@ type Event = { get(): Promise<EventSettings> };
  */
 export function createReplyStore(
   db: Client,
-  deps: { guests: Guests; jev: Jev; event?: Event; now?: () => Date },
+  deps: { guests: Guests; jev?: Jev; event?: Event; now?: () => Date },
 ) {
   let ready: Promise<void> | null = null;
   const ensure = () => (ready ??= ensureRsvpSchema(db));
@@ -317,7 +328,14 @@ export function createReplyStore(
     const guestList = await deps.guests.list();
     let match: Decision;
     let jevUnavailable = false;
-    try {
+    const exact = exactMatch(reply.name, guestList);
+    if (exact) {
+      // An exact name is as sure as a Match gets, so Jev is not asked.
+      match = { status: "matched", guestId: exact, confidence: 1 };
+    } else if (!deps.jev) {
+      // No Jev configured (no TypeSafe key): anyone not named exactly becomes a Request for the Host to place.
+      match = { status: "unmatched", guess: null };
+    } else try {
       match = decide(await deps.jev(reply, guestList));
     } catch (err) {
       // If Jev is unreachable we cannot tell who this is: treat it as no match and tell the Host on the Request.

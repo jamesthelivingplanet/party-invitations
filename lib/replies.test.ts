@@ -172,6 +172,35 @@ test("when Jev is unreachable it is no match, nothing goes to review, and the Re
   expect((await replies.listRequests())[0]).toMatchObject({ jevUnavailable: true, guess: null });
 });
 
+test("a name typed exactly as on the Guest list (ignoring case, accents and spaces) is confirmed without asking Jev", async () => {
+  const { guests, replies } = await setup({}, jevDown);
+  await guests.add({ name: "José Pérez", language: "es", notes: "" });
+
+  expect((await replies.submitShared(shared("  jose   PEREZ "))).outcome).toBe("confirmed");
+  expect((await replies.summary()).coming.map((e) => e.name)).toEqual(["José Pérez"]);
+});
+
+test("a name shared by two Guests is not an exact match, so Jev decides", async () => {
+  const { guests, replies } = await setup({}, jevDown);
+  await guests.add({ name: "Sam Lee", language: "en", notes: "" });
+  await guests.add({ name: "Sam Lee", language: "en", notes: "cousin" });
+
+  expect((await replies.submitShared(shared("Sam Lee"))).outcome).toBe("no_match");
+});
+
+test("with no Jev, an exact name is confirmed and anyone else becomes a Request that does not say Jev was unavailable", async () => {
+  const db = testDb();
+  const guests = createGuestStore(db);
+  const replies = createReplyStore(db, { guests });
+  await guests.add({ name: "Sarah Johnson", language: "en", notes: "" });
+
+  expect((await replies.submitShared(shared("sarah johnson"))).outcome).toBe("confirmed");
+  const { outcome, token } = await replies.submitShared(shared("Sarah"));
+  expect(outcome).toBe("no_match");
+  await replies.submitRequest({ name: "Sarah", source: "shared", contacts: { phone: "1" }, matchToken: token });
+  expect((await replies.listRequests())[0]).toMatchObject({ jevUnavailable: false, guess: null });
+});
+
 test("a middling match gives the visitor a token to attach optional contact details, shown only on the review item", async () => {
   const { guests, replies } = await setup({}, middling);
   await guests.add({ name: "Sarah Johnson", language: "en", notes: "" });
