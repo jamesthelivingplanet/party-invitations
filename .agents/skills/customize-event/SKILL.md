@@ -32,20 +32,21 @@ Primary signal: run `git log --oneline` and look for a commit like "Customize fo
 
 Ask one topic at a time, in plain language, and wait for the answer before the next one. Give a suggested default with each question and say "or tell me something different". Keep each question to a couple of sentences. Write the answers down (in your own notes, not in the repository) as you go.
 
-1. Event type. "What kind of event is this? For example a birthday, a wedding, a baby shower, a school reunion, a dinner. Default: a birthday party." Also ask for the event's short title as guests will see it.
-2. Theme and look. "How should it look and feel? Tell me a theme, colours or mood, for example 'garden party, soft greens and gold' or 'space adventure, dark blue and orange'. Default: pick something that suits the event and show it at the end." Ask whether they have images or a logo to use (optional; drawn art is the default).
+1. Event type. "What kind of event is this? For example a birthday, a wedding, a baby shower, a school reunion, a dinner." No default: the Host always knows this. Also ask for the event's short title as guests will see it.
+2. Theme and look. "How should it look and feel? Tell me a theme, colours or mood, for example 'garden party, soft greens and gold' or 'space adventure, dark blue and orange'. Default: something that suits the event." Ask whether they have images or a logo to use (optional; drawn art is the default). Then show a quick preview before going on: propose the 10 `@theme` colours (code-map A) and a rough sketch of the hero art, as a single static HTML file in your scratch folder that you screenshot at phone width, or as a plain description with colour names and hex values if you cannot show images. Ask "Does this feel right?" and adjust until it does. This is cheap; changing the look after the full rewrite is not.
 3. Tone and wording. "How should the invitation sound: playful, warm, formal? Default: warm and friendly." Ask for any phrase they want guests to see (a motto, a greeting).
 4. Languages. "Which languages do your guests read? The app comes with English and Spanish. Default: keep English, and keep Spanish only if you have Spanish-speaking guests. I can also translate to another language, for example French. At least one is needed." If they pick a language they know well, tell them a native speaker should read the translation.
 5. Details to show about the event. The birthday version asks for the child's name, first name, age, clothing size, theme and a car-door emblem. Ask: "Besides the name, date, time and place, which extra details should guests see? Default for a birthday: the guest of honour's name, age and a theme line. Default for a wedding: the couple's names. Default for other events: none." For each extra detail, note its label, whether it is text or a number, and whether it is optional. Offer to leave the extras out completely.
-6. Features to keep. Explain each in one line and give the default:
-   - Reply deadline (guests see "RSVP by" and replies close). Default: keep.
-   - Add to calendar (a Google link and a calendar file). Default: keep.
-   - Companions (a guest names the people coming with them). Default: keep.
-   - Children (asks households how many children are coming). Default: keep for family events, drop for adult events.
-   - Partner (links two guests as a couple so one can answer for both). Default: keep.
-   - Shared link (one public link anyone can open, for example in a group chat; a reply is matched to the guest list when the person types their name exactly as on the list, ignoring capitals, accents and extra spaces, and anyone else lands on a Requests screen for the Host to place by hand). Default: keep. If it is off, guests only reply through their own personal link.
-   - Smarter matching for the Shared link (only if it is on): an AI model (TypeSafe Jev) also recognises nicknames, typos and replies like "Mikey's mom", so fewer replies need placing by hand. It needs a free TypeSafe account and key. Default: no.
-   - A second language switch on the page. This follows from the Languages answer.
+6. How the Host's guests reply. Ask about their situation, not about features; never use the feature names below with the Host. Each answer decides a feature:
+   - "Should replies stop on a certain date before the event, so you know your numbers in time?" Yes keeps **Reply deadline** (default: yes).
+   - "Would guests like an 'Add to calendar' button?" Yes keeps **Add to calendar** (default: yes).
+   - "Can guests bring people who aren't on your list, like a friend or a date? Should they tell you who?" Yes keeps **Companions** (default: yes for casual events, no for weddings).
+   - "Are children coming, and do you want to know how many?" Yes keeps **Children** (default: yes for family events, no for adult events).
+   - "Do couples usually reply together, one person answering for both?" Yes keeps **Partner** (default: yes).
+   - "What is the most people one reply can bring, counting the person replying?" This sets `MAX_PARTY_SIZE` (code-map D). Default: 10; suggest 2 for a wedding where each invitation is for a couple.
+   - "Will you post one link in a group chat or on social media, or send each person their own link?" Posting one link keeps **Shared link** (default: keep; it costs nothing when unused). Explain: anyone who types their name exactly as it is on the list is matched straight away; everyone else waits on a Requests screen for the Host to place.
+   - Only if Shared link stays: "Will people often reply for someone else, like a parent replying for a child, or use nicknames?" If yes, recommend **smarter matching** (TypeSafe Jev), which recognises "Mikey's mom" and nicknames so fewer replies need placing by hand. Say plainly, in one sentence, before they decide: it needs a TypeSafe account and key, and the guest list (names and the Host's notes) is sent to TypeSafe's AI service to do the matching. Check the current price on TypeSafe's site rather than promising it is free. If no, skip it; the Host can add it later. Default: no.
+   - The language switch on the page follows from the Languages answer; do not ask.
 
 Finish by reading the whole plan back in plain words and ask "Shall I go ahead?". Do not start editing before the Host says yes.
 

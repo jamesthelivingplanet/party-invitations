@@ -64,6 +64,9 @@ The birthday fields are `childName`, `childFirstName`, `childAge`, `clothingSize
 7. Defaults in `lib/invitations.ts` (starting message) refer only to `{event}`, so they need no field change; see B8.
 8. Remove the field names from every test and fixture: `grep -rnE "childName|childFirstName|childAge|clothingSize|emblem|\.theme" lib app e2e`.
 
+### Most people per reply
+`MAX_PARTY_SIZE` in `lib/party.ts` (default 10) caps Party size everywhere (forms, `clampPartySize`, `normalizeParty`). Set it to the Host's answer. No test hard-codes 10, but run `npm test` and the Party size e2e cases after changing it.
+
 ## E. Features
 
 For each feature the Host switched off, apply the matching block. Run `npm run typecheck` and `npm test` after each block.
