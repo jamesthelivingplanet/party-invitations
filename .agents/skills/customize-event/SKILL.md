@@ -22,7 +22,7 @@ Rules for the whole run:
 
 ## Step 0: Is this a fresh copy or a re-run?
 
-Check the signs of an earlier run: `lib/i18n.ts` has no `startEngines` string, `app/racing-car.tsx` is gone or no longer draws a car, or `README.md` no longer says "Party invitations" with the car example text. Also run `git log --oneline` and look for a commit like "Customize for ...".
+Primary signal: run `git log --oneline` and look for a commit like "Customize for ...". Secondary signals (the template markers): `lib/i18n.ts` has no `startEngines` string (or it was renamed), or `app/racing-car.tsx` is gone or no longer draws a car. Do not rely on `README.md`: a customization rewrites it.
 
 - Fresh copy: do Steps 1 to 6 in order.
 - Already customized: ask the Host in one sentence what they want to change ("What would you like to change: the look, the wording, a language, a feature, the event fields, or put it online?"). Do only the matching steps. Do not re-run the whole interview. Then verify (Step 4) and, if they want it live, redeploy (Step 5; the deploy is already set up if a `.vercel/` folder, a `fly.toml` or similar exists, so ask before creating anything new).
@@ -60,14 +60,15 @@ Feature rules (from ADR 0004):
 - Hide when switched off (do not delete): Children, Partner and Shared link (with Jev and Requests). They run through the headcount logic in `lib/replies.ts`. Remove their admin controls, dashboard mentions and guest-facing entry points, keep the store code and its unit tests. With Shared link off, the home page (`app/page.tsx`) becomes a short "use your personal link" notice, and no TypeSafe key is needed.
 - Strings in `lib/i18n.ts` that only a hidden or deleted feature used may stay as dead strings; delete them only if `typecheck` and lint are happy either way.
 - Event settings: the Host's required fields are enforced in `saveEventSettings` (the store stays nullable), and `e2e/reply-deadline.spec.ts` (it saves settings) must fill them. Do not name a field after a glossary term (not "partner").
-- Theming: the palette lives in the `@theme` colour block (role names such as `page`, `ink`, `accent`) in `app/globals.css`; a re-theme changes those values and draws new art. Use the role classes on guest-facing pages, never hard-coded colour classes, and check contrast. Admin stays neutral. See `code-map.md` section A.
+- Theming: the palette is the 10 role tokens in the `@theme` block of `app/globals.css` (`page`, `paper`, `wash`, `ink`, `muted`, `page-muted`, `line`, `accent`, `highlight`, `danger`). A re-theme changes those values, draws new art, and sets `CAR_BACKGROUND` (or its renamed successor) to the new `page` hex, since icon and share images cannot read CSS variables. Use role classes only (`bg-page`, `text-ink`, `border-highlight`). Contrast at least 4.5:1 for ink on paper, page-muted on page, and text on the accent and highlight buttons. Admin stays neutral. Re-running "change the colours" means editing the `@theme` block, that one hex and any art colours. See `code-map.md` section A.
+- Time zone: remove the time zone setting only when both Reply deadline and Add to calendar are deleted (`code-map.md`, Add to calendar block).
 - Tools: Python may be missing; use `node` for scripted edits. Art for icons and the share image must be static SVG with no text (fonts are not available there). With `next/font/google` give each font one weight and one style (arrays failed under Turbopack here), or check `node_modules/next/dist/docs/`.
 
 After each group of edits, run `npm run typecheck`. The compiler is your checklist: an error after a deletion shows you the next file to fix.
 
 ## Step 3: Look at it once yourself
 
-Run the app (`npm run dev`, with `ADMIN_PASSWORD=test` set and the Turso variables unset, which uses a throwaway `local.db`). Open the home or Invitation page and `/admin` yourself in a browser if you can. Fix anything obviously broken, such as unreadable contrast, text running off a phone screen, or leftover car or birthday wording (`grep -rniE '\bcar\b|racing|birthday|engine|checker' app lib` and review each hit; the old pattern `car` also matched "card"). Stop the dev server by its process ID (not `pkill -f`).
+Run the app (`npm run dev`, with `ADMIN_PASSWORD=test` set and the Turso variables unset, which uses a throwaway `local.db`). Open the home or Invitation page and `/admin` yourself in a browser if you can. Fix anything obviously broken, such as unreadable contrast, text running off a phone screen, or leftover car or birthday wording (`grep -rniE '\bcar\b|racing|birthday|engine|checker' app lib e2e --include=*.ts --include=*.tsx`, which covers `e2e/` and every `*.test.ts` such as stale "Birthday" fixtures in `lib/invitations.test.ts` and `lib/event.test.ts`; review each hit; the old pattern `car` also matched "card"). E2E helpers hard-code button labels (`e2e/helpers.ts`, for example `reply.coming ? "Yes!"`): update them whenever answer labels change. Stop the dev server by its process ID (not `pkill -f`).
 
 ## Step 4: Verify
 
@@ -82,12 +83,15 @@ npm run test:e2e -- --trace off
 
 The end-to-end tests need a Chromium browser. If Playwright says its browser is not installed, either run `npx playwright install chromium`, or point at one already on the machine: `CHROMIUM_PATH=/path/to/chromium npm run test:e2e -- --trace off` (`playwright.config.ts` reads `CHROMIUM_PATH`). On Linux find it with `which chromium chromium-browser google-chrome`. If there is none and no way to get one, tell the Host the browser tests could not run and say so again at the end; do not claim success.
 
+Run the e2e specs you changed first (`npx playwright test e2e/<spec>`, with the same `CHROMIUM_PATH`), then the full suite: a failing full run takes about 8 minutes because of timeouts.
+
 If a check fails, fix the cause. If a test fails because it checks something you intentionally removed, update or delete that test. Do not weaken tests for features that are still on.
 
 Then take phone-width screenshots for the Host:
 1. Start the app: `ADMIN_PASSWORD=test npm run dev` (port 3000, or the port it prints).
 2. Find a Personal link: open `/admin/guests` once while logged in (this seeds the sample guests from `guests.json`), then read a code with a throwaway script in your scratch folder using `@libsql/client`: `SELECT personal_link_code FROM guests LIMIT 1` on `local.db`. The Invitation page is `/i/<code>`. If Shared link is on, also shoot `/`.
 3. With Playwright (`import { chromium } from "@playwright/test"`, `executablePath: process.env.CHROMIUM_PATH` if set, viewport 390 by 844), take full-page screenshots of the Invitation page and of `/admin` (log in first through `/admin`, field `password`, the value you set).
+Headless Chromium may lack an emoji font, so emoji show as boxes in your screenshots: tell the Host emoji will show on real phones. Full-page shots can leave gaps under the hero; avoid `fullPage` there or say so.
 4. Show the images to the Host. If your tool cannot display images, save them and tell the Host the folder path, or serve them from the dev server's `public/` folder temporarily (remove afterwards). Ask: "Do you like how this looks? Anything to change?" Loop on their feedback (edit, re-verify, re-shoot) until they approve.
 5. Clean up: delete `local.db*`, `e2e.db*`, `test-results/`, `playwright-report/`, your scripts and, unless the Host asks to keep them, your screenshots.
 

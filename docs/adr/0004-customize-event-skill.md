@@ -8,7 +8,7 @@ The app was built for one child's car-themed birthday. To let other Hosts use it
 
 ## What the skill changes
 
-- **Look**: palette, fonts and new SVG/CSS art drawn from the Host's description (car hero, spinner, icons, OG image). Host-supplied images are optional. The template keeps its page colours in `@theme` role tokens in `app/globals.css`, so a re-theme edits that block plus the art: a deliberate small exception to "no config refactor".
+- **Look**: palette, fonts and new SVG/CSS art drawn from the Host's description (car hero, spinner, icons, OG image). Host-supplied images are optional. The template keeps its page colours in 10 `@theme` role tokens in `app/globals.css`, so a re-theme edits that block plus the art: a deliberate small exception to "no config refactor".
 - **Copy**: all wording (`lib/i18n.ts`, `app/layout.tsx`, calendar filename and UID, admin settings headings).
 - **Languages**: keep, drop or add (the skill translates); at least one.
 - **Event settings fields**: the birthday fields (`childName`, `childAge`, `clothingSize`, `theme`, `emblem`) are replaced with fields that suit the event. A fresh copy has an empty database, so no data is at risk.
