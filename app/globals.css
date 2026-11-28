@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Agent docs and notes quote class names as examples; scanning them can emit invalid CSS. */
+@source not "../.agents";
+@source not "../.scratch";
 
 :root {
   --background: #ffffff;
