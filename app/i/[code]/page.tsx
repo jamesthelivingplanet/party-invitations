@@ -25,7 +25,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   const other = locale === "en" ? "es" : "en";
 
   const shell = (children: React.ReactNode) => (
-    <main className="min-h-screen bg-zinc-900 text-white">
+    <main className="min-h-screen bg-page text-paper">
       <LangSync locale={locale} />
       <div className="h-7" style={{ background: checker }} />
       <RacingCar emblem={event.emblem} initial={event.childFirstName} />
@@ -34,7 +34,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
           <Link
             href={`/i/${encodeURIComponent(code)}?lang=${other}`}
             hrefLang={other}
-            className="rounded-full border border-yellow-400 px-3 py-1 text-sm font-bold text-yellow-400 hover:bg-yellow-400 hover:text-zinc-900"
+            className="rounded-full border border-accent px-3 py-1 text-sm font-bold text-accent hover:bg-accent hover:text-ink"
           >
             🌐 {t.switchTo}
           </Link>
@@ -48,8 +48,8 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   if (!guest) {
     return shell(
       <>
-        <h1 className="mt-8 text-3xl font-black uppercase italic text-red-500">{t.linkUnknownTitle}</h1>
-        <p className="mt-3 text-zinc-300">{t.linkUnknown}</p>
+        <h1 className="mt-8 text-3xl font-black uppercase italic text-hot-light">{t.linkUnknownTitle}</h1>
+        <p className="mt-3 text-page-muted">{t.linkUnknown}</p>
       </>,
     );
   }
@@ -57,8 +57,8 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
   if (guest.archived) {
     return shell(
       <>
-        <h1 className="mt-8 text-3xl font-black uppercase italic text-red-500">{t.linkGoneTitle}</h1>
-        <p className="mt-3 text-zinc-300">{t.linkGone}</p>
+        <h1 className="mt-8 text-3xl font-black uppercase italic text-hot-light">{t.linkGoneTitle}</h1>
+        <p className="mt-3 text-page-muted">{t.linkGone}</p>
       </>,
     );
   }
@@ -73,7 +73,7 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
     [
       t.where,
       event.place && event.mapUrl ? (
-        <a href={event.mapUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-yellow-400 underline-offset-4 hover:text-yellow-400">
+        <a href={event.mapUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-accent underline-offset-4 hover:text-accent">
           {fullPlace(event)} 📍
         </a>
       ) : (
@@ -86,21 +86,21 @@ export default async function PersonalInvitation(props: PageProps<"/i/[code]">) 
 
   return shell(
     <>
-      <p className="mt-4 text-sm font-bold uppercase tracking-[0.3em] text-yellow-400">{t.startEngines}</p>
-      <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-red-500">{t.hello(guest.name)}</h1>
-      <p className="mt-3 text-zinc-300">{t.invited(event.childName, event.theme, event.childAge)}</p>
+      <p className="mt-4 text-sm font-bold uppercase tracking-[0.3em] text-accent">{t.startEngines}</p>
+      <h1 className="mt-2 text-5xl font-black uppercase italic leading-tight text-hot-light">{t.hello(guest.name)}</h1>
+      <p className="mt-3 text-page-muted">{t.invited(event.childName, event.theme, event.childAge)}</p>
 
-      <dl className="mt-8 grid gap-3 rounded-2xl border-2 border-dashed border-yellow-400 p-5 text-left">
+      <dl className="mt-8 grid gap-3 rounded-2xl border-2 border-dashed border-accent p-5 text-left">
         {rows.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4">
-            <dt className="font-bold text-yellow-400">{k}</dt>
+            <dt className="font-bold text-accent">{k}</dt>
             <dd className="text-right">{v}</dd>
           </div>
         ))}
       </dl>
       <AddToCalendar event={event} locale={locale} code={code} />
 
-      <h2 className="mt-10 mb-4 text-2xl font-extrabold uppercase text-yellow-400">{t.inRace}</h2>
+      <h2 className="mt-10 mb-4 text-2xl font-extrabold uppercase text-accent">{t.inRace}</h2>
       {open ? (
         <PersonalReplyForm code={code} guestName={guest.name} locale={locale} current={current} household={household} />
       ) : (

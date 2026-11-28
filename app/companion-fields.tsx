@@ -9,7 +9,7 @@ export { readParty } from "@/lib/companions-input";
 
 
 const input =
-  "mt-1 w-full rounded-lg border-2 border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-red-600";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
 
 /** Party size, plus one name-and-label row for each Companion (Party size minus one). Shown only when coming. */
 export function CompanionFields({
@@ -53,8 +53,8 @@ export function CompanionFields({
         />
       </label>
       {Array.from({ length: size - 1 }, (_, i) => (
-        <fieldset key={i} className="rounded-lg border-2 border-dashed border-zinc-300 p-3">
-          <legend className="px-1 text-sm font-bold text-zinc-600">{t.companionN(i + 1)}</legend>
+        <fieldset key={i} className="rounded-lg border-2 border-dashed border-line p-3">
+          <legend className="px-1 text-sm font-bold text-muted">{t.companionN(i + 1)}</legend>
           <input
             name={`companion-name-${i}`}
             required

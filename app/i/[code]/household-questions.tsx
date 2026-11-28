@@ -6,7 +6,7 @@ import { clampPartySize, MAX_PARTY_SIZE } from "@/lib/party";
 import type { Child } from "@/lib/replies";
 
 const input =
-  "mt-1 w-full rounded-lg border-2 border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-red-600";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
 
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
@@ -37,7 +37,7 @@ export function YesNo({
             aria-pressed={value === o.v}
             onClick={() => onChange(o.v)}
             className={`rounded-lg border-2 px-3 py-2 font-bold transition ${
-              value === o.v ? "border-red-600 bg-red-600 text-white" : "border-zinc-300 hover:border-red-400"
+              value === o.v ? "border-hot bg-hot text-paper" : "border-line hover:border-hot-soft"
             }`}
           >
             {o.label}
@@ -78,10 +78,10 @@ export function ChildrenFields({ locale, initial }: { locale: Locale; initial: C
           className={input}
         />
       </label>
-      <p className="text-sm text-zinc-600">{t.childrenOptional}</p>
+      <p className="text-sm text-muted">{t.childrenOptional}</p>
       {Array.from({ length: count }, (_, i) => (
-        <fieldset key={i} className="rounded-lg border-2 border-dashed border-zinc-300 p-3">
-          <legend className="px-1 text-sm font-bold text-zinc-600">{t.childN(i + 1)}</legend>
+        <fieldset key={i} className="rounded-lg border-2 border-dashed border-line p-3">
+          <legend className="px-1 text-sm font-bold text-muted">{t.childN(i + 1)}</legend>
           <input
             name={`child-name-${i}`}
             maxLength={100}

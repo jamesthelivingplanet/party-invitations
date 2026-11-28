@@ -5,10 +5,10 @@ const checker = "repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 50% / 28px 2
 /** Loading state for the Invitation page and the Shared link page: the checkered flag frame with the car spinner. */
 export default function InvitationLoading() {
   return (
-    <main className="min-h-screen bg-zinc-900 text-white">
+    <main className="min-h-screen bg-page text-paper">
       <div className="h-7" style={{ background: checker }} />
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="text-zinc-300 [&_span]:!text-zinc-300">
+        <div className="text-page-muted [&_span]:!text-page-muted">
           <CarSpinner size={140} />
         </div>
       </div>

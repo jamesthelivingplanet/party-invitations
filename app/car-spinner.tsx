@@ -21,7 +21,7 @@ export default function CarSpinner({ label = "Loading", size = 96 }: { label?: s
           <Wheel cx={160} cy={71} r={17} />
         </g>
       </svg>
-      <span className="text-sm font-medium text-zinc-500">{label}</span>
+      <span className="text-sm font-medium text-muted-soft">{label}</span>
     </div>
   );
 }

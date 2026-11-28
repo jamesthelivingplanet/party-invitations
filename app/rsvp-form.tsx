@@ -17,9 +17,9 @@ function RevealedLocation({ locale, location }: { locale: Locale; location: Loca
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const button = "rounded-full border-2 border-zinc-900 px-4 py-2 text-sm font-bold hover:bg-zinc-900 hover:text-white";
+  const button = "rounded-full border-2 border-ink px-4 py-2 text-sm font-bold hover:bg-ink hover:text-paper";
   return (
-    <div className="mt-5 border-t border-zinc-200 pt-4">
+    <div className="mt-5 border-t border-line-soft pt-4">
       {location.place && (
         <p className="font-bold">
           {t.where}:{" "}
@@ -108,12 +108,12 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
   if (state === "done") {
     const confirmed = outcome === "confirmed";
     return (
-      <div className="rounded-2xl bg-white p-8 text-center text-zinc-900 shadow-xl">
+      <div className="rounded-2xl bg-paper p-8 text-center text-ink shadow-xl">
         <p className="text-4xl">{attending ? "🏁" : "👋"}</p>
         <h3 className="mt-2 text-2xl font-extrabold">
           {!confirmed ? t.doneReviewTitle : attending ? t.doneConfirmedTitle : t.doneNoTitle}
         </h3>
-        <p className="mt-2 text-zinc-600">
+        <p className="mt-2 text-muted">
           {!confirmed ? t.doneReview : attending ? t.doneYes : t.doneNo}
         </p>
         {location && <RevealedLocation locale={locale} location={location} />}
@@ -123,10 +123,10 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
   }
 
   const input =
-    "mt-1 w-full rounded-lg border-2 border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-red-600";
+    "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl bg-white p-6 text-zinc-900 shadow-xl">
+    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl bg-paper p-6 text-ink shadow-xl">
       <label className="block font-bold">
         {t.yourName}
         <input name="name" required maxLength={100} className={input} placeholder={t.yourNamePh} />
@@ -154,8 +154,8 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
               onClick={() => setAttending(o.v)}
               className={`rounded-lg border-2 px-3 py-2 font-bold transition ${
                 attending === o.v
-                  ? "border-red-600 bg-red-600 text-white"
-                  : "border-zinc-300 hover:border-red-400"
+                  ? "border-hot bg-hot text-paper"
+                  : "border-line hover:border-hot-soft"
               }`}
             >
               {o.label}
@@ -164,10 +164,10 @@ export default function RsvpForm({ locale, code }: { locale: Locale; code?: stri
         </div>
       </div>
       {attending && <CompanionFields locale={locale} />}
-      {state === "error" && <p className="text-sm font-semibold text-red-700">{message}</p>}
+      {state === "error" && <p className="text-sm font-semibold text-danger">{message}</p>}
       <button
         disabled={attending === null || state === "sending"}
-        className="w-full rounded-lg bg-yellow-400 px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-zinc-900 shadow disabled:opacity-50"
+        className="w-full rounded-lg bg-accent px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-ink shadow disabled:opacity-50"
       >
         {state === "sending" ? t.sending : t.send}
       </button>
@@ -193,17 +193,17 @@ function ReviewContact({ locale, token }: { locale: Locale; token: string }) {
     setState(res.ok ? "done" : "error");
   }
 
-  if (state === "done") return <p className="mt-6 text-sm font-semibold text-zinc-700">{t.reviewContactThanks}</p>;
+  if (state === "done") return <p className="mt-6 text-sm font-semibold text-ink-soft">{t.reviewContactThanks}</p>;
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-2 text-left">
       <label className="block text-sm font-bold">
         {t.reviewContactLabel}
         <input name="contact" maxLength={500} placeholder={t.reviewContactPh} className={fieldClass} />
       </label>
-      {state === "error" && <p className="text-sm font-semibold text-red-700">{t.errGeneric}</p>}
+      {state === "error" && <p className="text-sm font-semibold text-danger">{t.errGeneric}</p>}
       <button
         disabled={state === "sending"}
-        className="w-full rounded-lg border-2 border-zinc-300 px-4 py-2 font-bold text-zinc-900 disabled:opacity-50"
+        className="w-full rounded-lg border-2 border-line px-4 py-2 font-bold text-ink disabled:opacity-50"
       >
         {state === "sending" ? t.sending : t.reviewContactSend}
       </button>
@@ -212,7 +212,7 @@ function ReviewContact({ locale, token }: { locale: Locale; token: string }) {
 }
 
 const fieldClass =
-  "mt-1 w-full rounded-lg border-2 border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-red-600";
+  "mt-1 w-full rounded-lg border-2 border-line bg-paper px-3 py-2 text-ink outline-none focus:border-hot";
 
 /** Shown when the Shared link finds no Match: a friendly form whose answer is saved as a Request. */
 function RequestForm({
@@ -275,19 +275,19 @@ function RequestForm({
 
   if (state === "done") {
     return (
-      <div className="rounded-2xl bg-white p-8 text-center text-zinc-900 shadow-xl">
+      <div className="rounded-2xl bg-paper p-8 text-center text-ink shadow-xl">
         <p className="text-4xl">🏁</p>
         <h3 className="mt-2 text-2xl font-extrabold">{t.requestDoneTitle}</h3>
-        <p className="mt-2 text-zinc-600">{t.requestDone}</p>
+        <p className="mt-2 text-muted">{t.requestDone}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-2xl bg-white p-6 text-zinc-900 shadow-xl">
+    <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-2xl bg-paper p-6 text-ink shadow-xl">
       <div>
         <h3 className="text-xl font-extrabold">{t.requestTitle}</h3>
-        <p className="mt-1 text-zinc-600">{t.requestIntro}</p>
+        <p className="mt-1 text-muted">{t.requestIntro}</p>
       </div>
       <label className="block font-bold">
         {t.yourName}
@@ -312,10 +312,10 @@ function RequestForm({
         {t.requestWords}
         <textarea name="ownWords" rows={3} maxLength={1000} defaultValue={draft.relation} className={fieldClass} />
       </label>
-      {state === "error" && <p className="text-sm font-semibold text-red-700">{message}</p>}
+      {state === "error" && <p className="text-sm font-semibold text-danger">{message}</p>}
       <button
         disabled={state === "sending"}
-        className="w-full rounded-lg bg-yellow-400 px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-zinc-900 shadow disabled:opacity-50"
+        className="w-full rounded-lg bg-accent px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-ink shadow disabled:opacity-50"
       >
         {state === "sending" ? t.sending : t.sendRequest}
       </button>

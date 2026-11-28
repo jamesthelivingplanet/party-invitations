@@ -27,26 +27,26 @@ export function ReplySummary({
   const partnerComing = !!current?.attending && household.partnerComing && household.partnerName !== null;
   const total = current ? current.partySize + (partnerComing ? 1 : 0) + children.length : 0;
   return (
-    <div role="status" className="rounded-2xl bg-white p-6 text-center text-zinc-900 shadow-xl">
+    <div role="status" className="rounded-2xl bg-paper p-6 text-center text-ink shadow-xl">
       {closed ? (
         <>
           <h3 className="text-xl font-extrabold">{t.repliesClosed}</h3>
-          <p className="mt-2 text-zinc-600">{t.repliesClosedNote}</p>
+          <p className="mt-2 text-muted">{t.repliesClosedNote}</p>
         </>
       ) : (
         <>
           <p className="text-4xl">{current?.attending ? "🏁" : "👋"}</p>
           <h3 className="mt-2 text-2xl font-extrabold">{t.allSetTitle}</h3>
-          {thanks && <p className="mt-2 text-zinc-600">{t.allSetThanks}</p>}
+          {thanks && <p className="mt-2 text-muted">{t.allSetThanks}</p>}
         </>
       )}
-      <div className="mt-4 rounded-xl bg-zinc-100 p-4 text-left">
+      <div className="mt-4 rounded-xl bg-wash p-4 text-left">
         <p className="font-bold">{t.yourReply}</p>
         <p data-testid="reply-answer">
           {current ? (current.attending ? t.yourReplyYes(total) : t.yourReplyNo) : t.yourReplyNone}
         </p>
         {current?.answeredBy && (
-          <p data-testid="reply-answered-by" className="mt-1 text-sm text-zinc-600">
+          <p data-testid="reply-answered-by" className="mt-1 text-sm text-muted">
             {t.answeredBy(current.answeredBy)}
           </p>
         )}
@@ -87,7 +87,7 @@ export function ReplySummary({
         <button
           type="button"
           onClick={onChange}
-          className="mt-4 w-full rounded-lg border-2 border-red-600 px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-red-600 hover:bg-red-50"
+          className="mt-4 w-full rounded-lg border-2 border-hot px-4 py-3 text-lg font-extrabold uppercase tracking-wide text-hot hover:bg-wash-hot"
         >
           {t.changeReply}
         </button>

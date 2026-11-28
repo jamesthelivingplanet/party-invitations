@@ -60,7 +60,7 @@ Feature rules (from ADR 0004):
 - Hide when switched off (do not delete): Children, Partner and Shared link (with Jev and Requests). They run through the headcount logic in `lib/replies.ts`. Remove their admin controls, dashboard mentions and guest-facing entry points, keep the store code and its unit tests. With Shared link off, the home page (`app/page.tsx`) becomes a short "use your personal link" notice, and no TypeSafe key is needed.
 - Strings in `lib/i18n.ts` that only a hidden or deleted feature used may stay as dead strings; delete them only if `typecheck` and lint are happy either way.
 - Event settings: the Host's required fields are enforced in `saveEventSettings` (the store stays nullable), and `e2e/reply-deadline.spec.ts` (it saves settings) must fill them. Do not name a field after a glossary term (not "partner").
-- Theming: put the palette in CSS variables and theme only the guest-facing pages; admin stays neutral. See `code-map.md` section A.
+- Theming: the palette lives in the `@theme` colour block (role names such as `page`, `ink`, `accent`) in `app/globals.css`; a re-theme changes those values and draws new art. Use the role classes on guest-facing pages, never hard-coded colour classes, and check contrast. Admin stays neutral. See `code-map.md` section A.
 - Tools: Python may be missing; use `node` for scripted edits. Art for icons and the share image must be static SVG with no text (fonts are not available there). With `next/font/google` give each font one weight and one style (arrays failed under Turbopack here), or check `node_modules/next/dist/docs/`.
 
 After each group of edits, run `npm run typecheck`. The compiler is your checklist: an error after a deletion shows you the next file to fix.
